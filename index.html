@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Новогодняя открытка 2026</title>
+<body>
+    <div class="snowflakes" id="snowflakes"></div>
+    
+    <div class="container">
+        <header>
+            <h1>С Новым 2026 Годом!</h1>
+            <p class="subtitle">Пусть новый год принесёт много радости, счастья и исполнения всех желаний! Наслаждайтесь праздничной атмосферой с нашей интерактивной открыткой.</p>
+        </header>
+        
+        <main class="main-content">
+            <section class="timer-container">
+                <h2 class="timer-title">До Нового 2026 года осталось:</h2>
+                <div class="timer">
+                    <div class="timer-unit">
+                        <div class="timer-value" id="days">00</div>
+                        <div class="timer-label">Дней</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-value" id="hours">00</div>
+                        <div class="timer-label">Часов</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-value" id="minutes">00</div>
+                        <div class="timer-label">Минут</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-value" id="seconds">00</div>
+                        <div class="timer-label">Секунд</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="interactive-section">                
+
+                <div class="interactive-element">
+                    <h3 class="element-title">Новогодний подарок</h3>
+                    <p>Нажмите на подарок, чтобы открыть его!</p>
+                    <div class="gift" id="gift">
+                        <div class="gift-box">
+                            <div class="gift-lid"></div>
+                            <div class="gift-ribbon"></div>
+                        </div>
+                        <div class="gift-content">🎁</div>
+                    </div>
+                    <p id="gift-message">Откройте подарок, чтобы увидеть сюрприз!</p>
+                </div>
+                
+       
+                <div class="interactive-element">
+                    <h3 class="element-title">Новогодняя гирлянда</h3>
+                    <p>Нажмите на лампочки, чтобы зажечь их!</p>
+                    <div class="lights-container" id="lights-container">
+  
+                    </div>
+                    <button class="theme-button" id="toggle-lights">Включить/выключить все</button>
+                </div>                
+
+                <div class="interactive-element">
+                    <h3 class="element-title">Календарь до Нового Года</h3>
+                    <p>Нажмите на дни, чтобы открыть их!</p>
+                    <div class="calendar" id="calendar">
+          
+                    </div>
+                    <p id="calendar-message">Откройте все дни до Нового Года!</p>
+                </div>
+                
+ 
+                <div class="interactive-element">
+                    <h3 class="element-title">Смена темы</h3>
+                    <p>Измените внешний вид открытки!</p>
+                    <button class="theme-button" id="change-theme">Сменить тему</button>
+                    <p id="theme-status">Текущая тема: Тёмная</p>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Создано с ❤️ для празднования Нового 2026 года</p>
+        </footer>
+    </div>
+
+    <script>
+
+        function updateTimer() {
+            const newYear = new Date('January 1, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = newYear - now;
+            
+            if (timeLeft < 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days < 10 ? '0' + days : days;
+            document.getElementById('hours').textContent = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').textContent = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').textContent = seconds < 10 ? '0' + seconds : seconds;
+        }
+        
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+        
+   
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeCount = 50;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+    
+                const size = Math.random() * 10 + 5;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                
+   
+                snowflake.style.left = `${Math.random() * 100}%`;
+                snowflake.style.top = `${Math.random() * 100}%`;
+                
+        
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+                
+           
+                const animationDuration = Math.random() * 10 + 10;
+                snowflake.style.animation = `fall ${animationDuration}s linear infinite`;
+                
+              
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes fall {
+                        0% {
+                            transform: translateY(-100px) rotate(0deg);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(100vh) rotate(360deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+        
+     
+        const gift = document.getElementById('gift');
+        const giftMessage = document.getElementById('gift-message');
+        let giftOpened = false;
+        
+        gift.addEventListener('click', function() {
+            if (!giftOpened) {
+                gift.classList.add('opened');
+                giftMessage.textContent = 'Поздравляем! Вы получили виртуальный подарок на Новый Год! 🎉';
+                giftOpened = true;
+            } else {
+                gift.classList.remove('opened');
+                giftMessage.textContent = 'Откройте подарок снова!';
+                giftOpened = false;
+            }
+        });
+        
+     
+        const lightsContainer = document.getElementById('lights-container');
+        const toggleLightsButton = document.getElementById('toggle-lights');
+        let allLightsOn = false;
+        const lightColors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff8c00'];
+        
+ 
+        for (let i = 0; i < 14; i++) {
+            const light = document.createElement('div');
+            light.classList.add('light');
+            light.style.backgroundColor = lightColors[i % lightColors.length];
+            
+            light.addEventListener('click', function() {
+                light.classList.toggle('on');
+                if (light.classList.contains('on')) {
+                    light.style.boxShadow = `0 0 15px 5px ${light.style.backgroundColor}`;
+                } else {
+                    light.style.boxShadow = 'none';
+                }
+            });
+            
+            lightsContainer.appendChild(light);
+        }
+        
+     
+        toggleLightsButton.addEventListener('click', function() {
+            const lights = document.querySelectorAll('.light');
+            allLightsOn = !allLightsOn;
+            
+            lights.forEach(light => {
+                if (allLightsOn) {
+                    light.classList.add('on');
+                    light.style.boxShadow = `0 0 15px 5px ${light.style.backgroundColor}`;
+                } else {
+                    light.classList.remove('on');
+                    light.style.boxShadow = 'none';
+                }
+            });
+        });
+        
+   
+        const calendar = document.getElementById('calendar');
+        const calendarMessage = document.getElementById('calendar-message');
+        const daysUntilNewYear = Math.floor((new Date('January 1, 2026 00:00:00') - new Date()) / (1000 * 60 * 60 * 24));
+        const totalDays = Math.min(24, daysUntilNewYear);
+        let openedDays = 0;
+        
+     
+        for (let i = 1; i <= totalDays; i++) {
+            const day = document.createElement('div');
+            day.classList.add('calendar-day');
+            day.textContent = i;
+            
+           
+            const messages = [
+                '🎄', '🎁', '⭐', '❄️', '🦌', '🔔', '⛄', '🎅', '🤶', '🧦',
+                '🍪', '🥛', '🕯️', '🌟', '☃️', '🎶', '🕎', '🍷', '🍬', '🍭',
+                '🍫', '🎊', '🎉', '🕛'
+            ];
+            
+            day.addEventListener('click', function() {
+                if (!day.classList.contains('opened')) {
+                    day.classList.add('opened');
+                    day.textContent = messages[i-1];
+                    openedDays++;
+                    
+                    if (openedDays === totalDays) {
+                        calendarMessage.textContent = 'Поздравляем! Вы открыли все дни до Нового Года! 🎉';
+                    } else {
+                        calendarMessage.textContent = `Открыто дней: ${openedDays} из ${totalDays}`;
+                    }
+                }
+            });
+            
+            calendar.appendChild(day);
+        }
+        
+        
+        const changeThemeButton = document.getElementById('change-theme');
+        const themeStatus = document.getElementById('theme-status');
+        let isLightTheme = false;
+        
+        changeThemeButton.addEventListener('click', function() {
+            isLightTheme = !isLightTheme;
+            
+            if (isLightTheme) {
+                document.body.classList.add('light-theme');
+                themeStatus.textContent = 'Текущая тема: Светлая';
+            } else {
+                document.body.classList.remove('light-theme');
+                themeStatus.textContent = 'Текущая тема: Тёмная';
+            }
+        });
+        
+        
+        window.addEventListener('DOMContentLoaded', function() {
+            createSnowflakes();
+            calendarMessage.textContent = `Открыто дней: 0 из ${totalDays}`;
+        });
+    </script>
+</body>
+</html>
